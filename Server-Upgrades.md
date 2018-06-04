@@ -17,7 +17,7 @@ def upgrade(server_list_file, commands_file, user=None, sudo=True):
     with open(server_list_file) as fh:
         hosts = [l.strip() for l in fh.readlines()]
     with open(commands_file) as fh:
-        commands = [l.strip for l in fh.readlines()]
+        commands = [l.strip() for l in fh.readlines()]
     client = ParallelSSHClient(hosts, user=user)
     for command in commands:
         output = client.run_command(command, sudo=sudo)
